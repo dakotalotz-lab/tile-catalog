@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Stoneworks — Tile Program Catalog</title>
+<style>
+  :root{
+    --ink:#1f2125; --muted:#6b7078; --line:#e5e2dc; --bg:#faf9f6;
+    --card:#ffffff; --accent:#c0392b; --accent-dark:#96271b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif; background:var(--bg); color:var(--ink); padding:40px 24px 64px;}
+  .wrap{max-width:1080px; margin:0 auto;}
+  header{border-bottom:3px solid var(--accent); padding-bottom:20px; margin-bottom:8px;}
+  header h1{font-size:26px; letter-spacing:.5px;}
+  header h1 span{color:var(--accent);}
+  .meta{display:flex; flex-wrap:wrap; gap:6px 28px; margin-top:10px; font-size:13px; color:var(--muted);}
+  .meta b{color:var(--ink); font-weight:600;}
+  .note{font-size:12.5px; color:var(--muted); margin:14px 0 30px;}
+  h2{font-size:19px; margin:38px 0 4px; letter-spacing:.4px; text-transform:uppercase; color:var(--accent-dark);}
+  .sub{font-size:13px; color:var(--muted); margin-bottom:16px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(228px,1fr)); gap:18px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+        box-shadow:0 1px 3px rgba(0,0,0,.05); transition:box-shadow .15s, transform .15s; display:flex; flex-direction:column;}
+  .card:hover{box-shadow:0 6px 18px rgba(0,0,0,.10); transform:translateY(-2px);}
+  .card a.imglink{display:block; background:#f1efe9;}
+  .card img{width:100%; height:190px; object-fit:cover; display:block;}
+  .card .body{padding:12px 14px 14px; flex:1; display:flex; flex-direction:column; gap:3px;}
+  .card .name{font-weight:600; font-size:15px;}
+  .card .size{font-size:13px; color:var(--muted);}
+  .row{display:flex; justify-content:space-between; align-items:baseline; margin-top:8px;}
+  .sku{font-size:12px; color:var(--muted); letter-spacing:.3px;}
+  .price{font-size:16px; font-weight:700; color:var(--accent-dark);}
+  .price small{font-size:11px; font-weight:400; color:var(--muted);}
+  .card a.pagelink{margin-top:8px; font-size:12px; color:var(--accent); text-decoration:none; font-weight:600;}
+  .card a.pagelink:hover{text-decoration:underline;}
+  .card{position:relative;}
+  .tag{position:absolute; top:10px; left:10px; z-index:2; width:28px; height:28px; border-radius:7px;
+       background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center;
+       font-weight:700; font-size:14px; box-shadow:0 1px 4px rgba(0,0,0,.35); pointer-events:none;}
+  /* grout circles per tile */
+  .grouts{display:flex; gap:7px; margin-top:9px;}
+  .g{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px;
+     border-radius:50%; font-weight:700; font-size:12px; color:#fff; letter-spacing:.2px;}
+  .g.cool{background:#4a7fa5;} .g.warm{background:#b5804a;} .g.pop{background:#b0563c;}
+  /* installation pills */
+  .pills{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px;}
+  .pill{font-size:11px; font-weight:700; letter-spacing:.6px; padding:3px 11px; border-radius:999px;
+        border:1px solid #c9d7e2; background:#edf2f6; color:#3d5a73; white-space:nowrap;}
+  /* legend */
+  .legend-row{display:flex; flex-wrap:wrap; gap:12px 28px; margin-bottom:22px;}
+  .legend-item{display:flex; align-items:center; gap:9px; font-size:13.5px; background:var(--card);
+               border:1px solid var(--line); border-radius:8px; padding:8px 14px;}
+  /* grout */
+  .grout-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(170px,1fr)); gap:10px;}
+  .grout{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px;
+         display:flex; align-items:center; gap:10px; font-size:13.5px;}
+  .grout .num{display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:34px;
+              border-radius:50%; background:#efece6; border:1px solid var(--line); font-weight:700; font-size:12.5px; color:var(--ink);}
+  footer{margin-top:48px; font-size:11.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px;}
+  @media print{ body{background:#fff;} .card:hover{transform:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1><span>Divine Stoneworks</span> — Tile Program Catalog</h1>
+</header>
+<p class="note">Click any tile image (or "View product") to open its Floor &amp; Decor product page. Pricing shown per square foot. The three circles under each tile are its recommended grout colors — blue = cool, tan = warm, terracotta = pop (hover a circle for the grout name; see legend below). Pill codes under each tile show available installation methods and orientation (see legend at bottom).</p>
+
+<!-- ============ GROUP 1: CERAMIC ARTISAN ============ -->
+<h2>Classic</h2>
+<p class="sub">Tiles A–E</p>
+<div class="grid">
+
+  <div class="card">
+    <span class="tag">A</span>
+    <a class="imglink" href="https://www.flooranddecor.com/explore-bathrooms/matte-white-brick-ceramic-tile-101074987.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101074987_matte-white-brick-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Matte White ceramic tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Matte White</div>
+      <div class="size">2.5" × 10"</div>
+      <div class="row"><span class="sku">SKU 101074987</span><span class="price">$8.76<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 95 Mink">95</span><span class="g pop" title="Pop — 87 Stormy Gray">87</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/explore-bathrooms/matte-white-brick-ceramic-tile-101074987.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">B</span>
+    <a class="imglink" href="https://www.flooranddecor.com/porcelain-ceramic-decoratives/artisan-frost-ceramic-tile-100500982.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/100500982_artisan-frost-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Frost ceramic tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Frost</div>
+      <div class="size">3" × 12"</div>
+      <div class="row"><span class="sku">SKU 100500982</span><span class="price">$4.76<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 95 Mink">95</span><span class="g pop" title="Pop — 87 Stormy Gray">87</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/porcelain-ceramic-decoratives/artisan-frost-ceramic-tile-100500982.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">C</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/artisan-oyster-ceramic-tile-100500974.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/100500974_artisan-oyster-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Oyster ceramic tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Oyster</div>
+      <div class="size">3" × 12"</div>
+      <div class="row"><span class="sku">SKU 100500974</span><span class="price">$6.36<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 90 Light Pewter">90</span><span class="g warm" title="Warm — 85 Almond">85</span><span class="g pop" title="Pop — 39 Mushroom">39</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/artisan-oyster-ceramic-tile-100500974.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">D</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/artisan-mist-ceramic-tile-100500958.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/100500958_artisan-mist-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Mist ceramic tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Mist</div>
+      <div class="size">3" × 12"</div>
+      <div class="row"><span class="sku">SKU 100500958</span><span class="price">$6.36<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 89 Smoke Gray">89</span><span class="g pop" title="Pop — 87 Stormy Gray">87</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/artisan-mist-ceramic-tile-100500958.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">E</span>
+    <a class="imglink" href="https://www.flooranddecor.com/porcelain-ceramic-decoratives/chestnut-ceramic-tile-101130045.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101130045_chestnut-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Chestnut ceramic tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Chestnut</div>
+      <div class="size">3" × 12"</div>
+      <div class="row"><span class="sku">SKU 101130045</span><span class="price">$6.49<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 95 Mink">95</span><span class="g warm" title="Warm — 27 Hemp">27</span><span class="g pop" title="Pop — 57 Hot Cocoa">57</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/porcelain-ceramic-decoratives/chestnut-ceramic-tile-101130045.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ GROUP 2: ZELLIGE + CERAMIC ============ -->
+<h2>Contemporary</h2>
+<p class="sub">Tiles F–S — several colors offered in both 2.5"×8" and 5"×5"</p>
+<div class="grid">
+
+  <div class="card">
+    <span class="tag">F</span>
+    <a class="imglink" href="https://www.flooranddecor.com/porcelain-ceramic-decoratives/zellige-oat-ceramic-tile-101130060.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101130060_zellige-oat-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Oat tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Oat</div>
+      <div class="size">2.5" × 8"</div>
+      <div class="row"><span class="sku">SKU 101130060</span><span class="price">$10.49<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 44 Bright White">44</span><span class="g warm" title="Warm — 85 Almond">85</span><span class="g pop" title="Pop — 17 Marble Beige">17</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/porcelain-ceramic-decoratives/zellige-oat-ceramic-tile-101130060.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">G</span>
+    <a class="imglink" href="https://www.flooranddecor.com/porcelain-ceramic-decoratives/zellige-pearl-opal-polished-ceramic-tile-100776673.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/100776673_zellige-pearl-opal-polished-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Pearl tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Pearl</div>
+      <div class="size">2.5" × 8"</div>
+      <div class="row"><span class="sku">SKU 100776673</span><span class="price">$10.49<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 95 Mink">95</span><span class="g pop" title="Pop — 89 Smoke Gray">89</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/porcelain-ceramic-decoratives/zellige-pearl-opal-polished-ceramic-tile-100776673.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">H</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/zellige-fossil-ceramic-tile-101317048.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101317048_zellige-fossil-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Fossil tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Fossil</div>
+      <div class="size">2.5" × 8"</div>
+      <div class="row"><span class="sku">SKU 101317048</span><span class="price">$10.64<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 95 Mink">95</span><span class="g warm" title="Warm — 39 Mushroom">39</span><span class="g pop" title="Pop — 56 Desert Khaki">56</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/zellige-fossil-ceramic-tile-101317048.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">I</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/zellige-fossil-ceramic-tile-101316891.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101316891_zellige-fossil-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Fossil 5x5 tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Fossil</div>
+      <div class="size">5" × 5"</div>
+      <div class="row"><span class="sku">SKU 101316891</span><span class="price">$9.74<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 95 Mink">95</span><span class="g warm" title="Warm — 39 Mushroom">39</span><span class="g pop" title="Pop — 56 Desert Khaki">56</span></div>
+      <div class="pills"><span class="pill">S</span><span class="pill">B</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/zellige-fossil-ceramic-tile-101316891.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">J</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/zellige-glacier-ceramic-tile-101317089.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101317089_zellige-glacier-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Glacier tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Glacier</div>
+      <div class="size">2.5" × 8"</div>
+      <div class="row"><span class="sku">SKU 101317089</span><span class="price">$10.49<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 96 Steamship">96</span><span class="g warm" title="Warm — 09 Frosty">09</span><span class="g pop" title="Pop — 91 Slate Gray">91</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/zellige-glacier-ceramic-tile-101317089.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">K</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/zellige-antique-sage-ceramic-tile-101317204.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101317204_zellige-antique-sage-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Antique Sage tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Antique Sage</div>
+      <div class="size">2.5" × 8"</div>
+      <div class="row"><span class="sku">SKU 101317204</span><span class="price">$10.64<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 95 Mink">95</span><span class="g warm" title="Warm — 85 Almond">85</span><span class="g pop" title="Pop — 40 Latte">40</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/zellige-antique-sage-ceramic-tile-101317204.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">L</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/zellige-antique-sage-ceramic-tile-101316834.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101316834_zellige-antique-sage-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Antique Sage 5x5 tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Antique Sage</div>
+      <div class="size">5" × 5"</div>
+      <div class="row"><span class="sku">SKU 101316834</span><span class="price">$9.74<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 95 Mink">95</span><span class="g warm" title="Warm — 85 Almond">85</span><span class="g pop" title="Pop — 40 Latte">40</span></div>
+      <div class="pills"><span class="pill">S</span><span class="pill">B</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/zellige-antique-sage-ceramic-tile-101316834.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">M</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/zellige-light-ash-ceramic-tile-101317113.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101317113_zellige-light-ash-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Light Ash tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Light Ash</div>
+      <div class="size">2.5" × 8"</div>
+      <div class="row"><span class="sku">SKU 101317113</span><span class="price">$10.49<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 95 Mink">95</span><span class="g pop" title="Pop — 78 Sterling Silver">78</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/zellige-light-ash-ceramic-tile-101317113.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">N</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/zellige-light-ash-ceramic-tile-101316966.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101316966_zellige-light-ash-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Light Ash 5x5 tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Light Ash</div>
+      <div class="size">5" × 5"</div>
+      <div class="row"><span class="sku">SKU 101316966</span><span class="price">$9.74<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 95 Mink">95</span><span class="g pop" title="Pop — 78 Sterling Silver">78</span></div>
+      <div class="pills"><span class="pill">S</span><span class="pill">B</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/zellige-light-ash-ceramic-tile-101316966.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">O</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/zellige-oxford-ceramic-tile-101317105.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101317105_zellige-oxford-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Oxford tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Oxford</div>
+      <div class="size">2.5" × 8"</div>
+      <div class="row"><span class="sku">SKU 101317105</span><span class="price">$10.64<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 91 Slate Gray">91</span><span class="g pop" title="Pop — 42 Platinum">42</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/zellige-oxford-ceramic-tile-101317105.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">P</span>
+    <a class="imglink" href="https://www.flooranddecor.com/porcelain-ceramic-decoratives/zellige-oxford-ceramic-tile-101316958.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101316958_zellige-oxford-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Zellige Oxford 5x5 tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Oxford</div>
+      <div class="size">5" × 5"</div>
+      <div class="row"><span class="sku">SKU 101316958</span><span class="price">$9.74<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 91 Slate Gray">91</span><span class="g pop" title="Pop — 42 Platinum">42</span></div>
+      <div class="pills"><span class="pill">S</span><span class="pill">B</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/porcelain-ceramic-decoratives/zellige-oxford-ceramic-tile-101316958.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">Q</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/sea-salt-polished-ceramic-tile-101459642.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101459642_sea-salt-polished-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Sea Salt ceramic tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Sea Salt</div>
+      <div class="size">2" × 10"</div>
+      <div class="row"><span class="sku">SKU 101459642</span><span class="price">$11.87<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 95 Mink">95</span><span class="g pop" title="Pop — 24 Natural Gray">24</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/sea-salt-polished-ceramic-tile-101459642.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">R</span>
+    <a class="imglink" href="https://www.flooranddecor.com/ceramic-tile/edessa-brick-matte-ceramic-tile-101459667.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101459667_edessa-brick-matte-ceramic-tile_display?fmt=auto&qlt=80&w=480" alt="Edessa Brick ceramic tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Edessa Brick</div>
+      <div class="size">2" × 8"</div>
+      <div class="row"><span class="sku">SKU 101459667</span><span class="price">$13.93<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 95 Mink">95</span><span class="g warm" title="Warm — 39 Mushroom">39</span><span class="g pop" title="Pop — 40 Latte">40</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/ceramic-tile/edessa-brick-matte-ceramic-tile-101459667.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">S</span>
+    <a class="imglink" href="https://www.flooranddecor.com/porcelain-tile/limestone-ivory-porcelain-tile-101000479.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101000479_limestone-ivory-porcelain-tile_display?fmt=auto&qlt=80&w=480" alt="Limestone Ivory tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Limestone Ivory</div>
+      <div class="size">2" × 8"</div>
+      <div class="row"><span class="sku">SKU 101000479</span><span class="price">$14.32<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 89 Smoke Gray">89</span><span class="g warm" title="Warm — 95 Mink">95</span><span class="g pop" title="Pop — 24 Natural Gray">24</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/porcelain-tile/limestone-ivory-porcelain-tile-101000479.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ GROUP 3: MARBLE ============ -->
+<h2>Marble</h2>
+<p class="sub">Tiles T–U</p>
+<div class="grid">
+
+  <div class="card">
+    <span class="tag">T</span>
+    <a class="imglink" href="https://www.flooranddecor.com/marble-stone/bianco-orion-marble-tile-101314789.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101314789_bianco-orion-polished-marble-tile_display?fmt=auto&qlt=80&w=480" alt="Bianco Orion marble tile" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Bianco Orion</div>
+      <div class="size">4" × 12"</div>
+      <div class="row"><span class="sku">SKU 101314789</span><span class="price">$16.64<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 95 Mink">95</span><span class="g pop" title="Pop — 24 Natural Gray">24</span></div>
+      <div class="pills"><span class="pill">ST</span><span class="pill">SW</span><span class="pill">BT</span><span class="pill">BW</span><span class="pill">H</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/marble-stone/bianco-orion-marble-tile-101314789.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag">U</span>
+    <a class="imglink" href="https://www.flooranddecor.com/marble-stone/bianco-orion-picket-polished-marble-mosaic-101315091.html" target="_blank" rel="noopener">
+      <img src="https://i8.amplience.net/i/flooranddecor/101315091_bianco-orion-picket-polished-marble-mosaic_display?fmt=auto&qlt=80&w=480" alt="Bianco Orion Picket marble mosaic" loading="lazy">
+    </a>
+    <div class="body">
+      <div class="name">Bianco Orion</div>
+      <div class="size">Picket</div>
+      <div class="row"><span class="sku">SKU 101315091</span><span class="price">$19.79<small>/SF</small></span></div>
+      <div class="grouts"><span class="g cool" title="Cool — 09 Frosty">09</span><span class="g warm" title="Warm — 95 Mink">95</span><span class="g pop" title="Pop — 24 Natural Gray">24</span></div>
+      <div class="pills"><span class="pill">T</span><span class="pill">W</span></div>
+      <a class="pagelink" href="https://www.flooranddecor.com/marble-stone/bianco-orion-picket-polished-marble-mosaic-101315091.html" target="_blank" rel="noopener">View product →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ GROUT COLORS (DEDUPLICATED) ============ -->
+<h2>Legend</h2>
+<p class="sub">Each tile above shows its three recommended grout options as colored circles</p>
+<div class="legend-row">
+  <div class="legend-item"><span class="g cool">&nbsp;</span> <b>Cool</b>&nbsp;grout option</div>
+  <div class="legend-item"><span class="g warm">&nbsp;</span> <b>Warm</b>&nbsp;grout option</div>
+  <div class="legend-item"><span class="g pop">&nbsp;</span> <b>Pop</b>&nbsp;grout option</div>
+</div>
+<p class="sub">Grout color reference — all 18 unique colors in the program (each listed once)</p>
+<div class="grout-grid">
+  <div class="grout"><span class="num">09</span> Frosty</div>
+  <div class="grout"><span class="num">17</span> Marble Beige</div>
+  <div class="grout"><span class="num">24</span> Natural Gray</div>
+  <div class="grout"><span class="num">27</span> Hemp</div>
+  <div class="grout"><span class="num">39</span> Mushroom</div>
+  <div class="grout"><span class="num">40</span> Latte</div>
+  <div class="grout"><span class="num">42</span> Platinum</div>
+  <div class="grout"><span class="num">44</span> Bright White</div>
+  <div class="grout"><span class="num">56</span> Desert Khaki</div>
+  <div class="grout"><span class="num">57</span> Hot Cocoa</div>
+  <div class="grout"><span class="num">78</span> Sterling Silver</div>
+  <div class="grout"><span class="num">85</span> Almond</div>
+  <div class="grout"><span class="num">87</span> Stormy Gray</div>
+  <div class="grout"><span class="num">89</span> Smoke Gray</div>
+  <div class="grout"><span class="num">90</span> Light Pewter</div>
+  <div class="grout"><span class="num">91</span> Slate Gray</div>
+  <div class="grout"><span class="num">95</span> Mink</div>
+  <div class="grout"><span class="num">96</span> Steamship</div>
+</div>
+
+
+<p class="sub" style="margin-top:22px;">Installation methods &amp; orientation — pill codes on each tile</p>
+<div class="legend-row">
+  <div class="legend-item"><span class="pill">ST</span> Stacked · Tall</div>
+  <div class="legend-item"><span class="pill">SW</span> Stacked · Wide</div>
+  <div class="legend-item"><span class="pill">BT</span> Brick · Tall</div>
+  <div class="legend-item"><span class="pill">BW</span> Brick · Wide</div>
+  <div class="legend-item"><span class="pill">H</span> Herringbone</div>
+  <div class="legend-item"><span class="pill">S</span> Stacked</div>
+  <div class="legend-item"><span class="pill">B</span> Brick</div>
+  <div class="legend-item"><span class="pill">T</span> Tall</div>
+  <div class="legend-item"><span class="pill">W</span> Wide</div>
+</div>
+
+<footer>
+  Source: Divine Stoneworks quote 7/17/26 (Store 305). Product links and images from flooranddecor.com, matched by SKU. Pricing per the quote document.
+</footer>
+
+</div>
+</body>
+</html>
